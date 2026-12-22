@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check-list</title>
+    <script src="https://kit.fontawesome.com/ac52fd1507.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="estilos/style.css">
+</head>
+<body>
+    <main>
+        <article class="menu">
+            <h1 class="titulo">Lista</h1>
+            <form>
+                <input id="textoCaixa" type="text" placeholder="Qual a sua proxima tarefa?">
+                <button id="enviar" type="submit">
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+            </form>
+            <p class="linha">___________________________________</p>
+        </article>
+        <article id="tarefas">
+            <!-- <div class="pendente task">
+                <button class="check desativo">
+                    <i class="fa-solid fa-check"></i>
+                </button>
+                <p>Beber água</p>
+            </div> -->
+        </article>
+    </main>
+
+    <script>
+        // Elementos do HTML
+        const form = document.querySelector('form')
+        const input = document.getElementById('textoCaixa')
+        const tarefas = document.getElementById('tarefas')
+
+        // Criar tarefa
+        function criarTarefa(texto, concluido = false) {
+            const task = document.createElement('div')
+            task.classList.add('task', 'pendente')
+
+            const con = document.createElement('button')
+            con.classList.add('check', 'desativo')
+
+            const icom = document.createElement('i')
+            icom.classList.add('fa-solid', 'fa-check')
+
+            const text = document.createElement('p')
+            text.textContent = texto
+
+            const ex = document.createElement('button')
+            ex.classList.add('ex', 'desativo')
+
+            const iex = document.createElement('i')
+            iex.classList.add('fa-regular', 'fa-trash-can')
+
+            // Montar elementos
+            con.appendChild(icom)
+            ex.appendChild(iex)
+
+            task.append(con, text, ex)
+            tarefas.appendChild(task)
+
+            if (concluido) {
+                con.classList.replace('desativo', 'ativo')
+                task.classList.replace('pendente', 'concluida')
+                ex.classList.replace('desativo', 'ativo')
+            }
+
+            // Concluir tarefa
+            con.addEventListener('click', () => {
+                con.classList.toggle('ativo')
+                con.classList.toggle('desativo')
+
+                task.classList.toggle('concluida')
+                task.classList.toggle('pendente')
+
+                ex.classList.toggle('desativo')
+                ex.classList.toggle('ativo')
+
+                salvarTarefas()
+            })
+
+            // Excluir tarefa
+            ex.addEventListener('click', () => {
+                task.remove()
+
+                salvarTarefas()
+            })
+        }
+
+        // Enviar formulário
+        form.addEventListener('submit', (e) => {
+            e.preventDefault()
+
+            const texto = input.value
+
+            if (!texto.trim()) return
+
+            criarTarefa(texto)
+            input.value = ''
+
+            salvarTarefas()
+        })
+
+        //Salvar a Tarefa
+        function salvarTarefas() {
+            const lista = document.querySelectorAll('.task')
+            const resultado = []
+
+            lista.forEach(task => {
+                resultado.push({
+                    texto: task.querySelector('p').textContent,
+                    concluido: task.classList.contains('concluida')
+                })
+            })
+            
+            localStorage.setItem('resultado', JSON.stringify(resultado))
+        }
+
+        //Carregar Tarefa
+        function carregarTarefas() {
+            const dados = JSON.parse(localStorage.getItem('resultado'))||[]
+
+            dados.forEach(item => {
+                criarTarefa(item.texto, item.concluido)
+            })
+        }
+
+        carregarTarefas()
+    </script>
+
+</body>
+</html>
