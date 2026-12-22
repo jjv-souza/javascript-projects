@@ -8,8 +8,9 @@
 
 body {
     background-color: #ffe1d3;
-    font: normal 1em arial;
+    background-image: url(backgorund-minimalista.avif);
 
+    font: normal 1em arial;
     height: 98vh;
     padding: 0 60px;
 
@@ -21,6 +22,7 @@ body {
 main {
     width: 500px;
     background-color: #fff;
+    box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.301);
 
     padding: 40px;
     border-radius: 3px;
