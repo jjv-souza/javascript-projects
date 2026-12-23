@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CheckList</title>
+    <link rel="stylesheet" href="estilos/style.css">
+    <script src="https://kit.fontawesome.com/ac52fd1507.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <main>
+        <div class="menu">
+            <h1 class="titulo">TAREFAS</h1>
+            <form>
+                <input id="input" type="text" placeholder="Qual a sua proximo tarefa?">
+                <button id="enviar" value="submit">
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+            </form>
+            <p style="color: lightgray; text-align: center;">__________________________</p>
+        </div>
+        <div id="lista">
+            <!-- <div class="task">
+                <button class="toggle pendente">
+                    <i class="fa-solid fa-check"></i>
+                </button>
+                <p>Beber água</p>
+                <button class="excluir">
+                    <i class="fa-regular fa-trash-can"></i>
+                </button>
+            </div> -->
+        </div>
+    </main>
+    <script>
+        // Conexão HTML
+        const form = document.querySelector('form')
+        const input = document.getElementById('input')
+        const lista = document.getElementById('lista')
+
+        // Criar Tarefa
+        function criarTarefa(nome, estado = false) {
+            const task = document.createElement('div')
+            task.classList.add('task')
+
+            const concluir = document.createElement('button')
+            concluir.classList.add('toggle')
+
+            const iconcluir = document.createElement('i')
+            iconcluir.classList.add('fa-solid', 'fa-check')
+
+            const texto = document.createElement('p')
+            texto.textContent = nome
+
+            const excluir = document.createElement('button')
+            excluir.classList.add('excluir')
+
+            const iexcluir = document.createElement('i')
+            iexcluir.classList.add('fa-regular', 'fa-trash-can')
+            
+            concluir.appendChild(iconcluir)
+            excluir.appendChild(iexcluir)
+            task.append(concluir, texto, excluir)
+            lista.appendChild(task)
+
+            if(estado) {
+                
+            }
+        }
+
+        // Botões Task
+        lista.addEventListener('click', (e) => {
+            const botao = e.target.closest('button')
+            if(!botao) return
+
+            const task = botao.closest('.task')
+
+            if(botao.classList.contains('toggle')) {
+                botao.classList.toggle('concluido')
+                task.classList.toggle('concluido')
+                task.querySelector('.excluir').classList.toggle('ativo')
+            } else 
+            if(botao.classList.contains('excluir')){
+                task.remove()
+            }
+
+            salvarTask()
+        })
+
+        // Envio do Formulario
+        form.addEventListener('submit', (e) => {
+            e.preventDefault()
+
+            const texto = input.value
+            if(!texto.trim()) return
+
+            criarTarefa(texto)
+            
+            input.value = ""
+            salvarTask()
+        })
+
+        // Salvar Task
+        function salvarTask() {
+            const tarefas = document.querySelectorAll('.task')
+            const resultado = []
+
+            tarefas.forEach((i) => {
+                resultado.push({
+                    task: i.querySelector('p').textContent,
+                    estado: i.classList.contains('concluido')
+                })
+            })
+            localStorage.setItem('resultado', JSON.stringify(resultado))
+        }
+
+        // Carregar Task
+        function carregarTask() {
+            const dados = JSON.parse(localStorage.getItem('resultado')) || []
+
+            dados.forEach((i) => {
+                criarTarefa(i.task, i.estado)
+            })
+        }
+        carregarTask()
+    </script>
+</body>
+</html>
