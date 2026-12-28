@@ -62,9 +62,9 @@
             task.append(concluir, texto, excluir)
             lista.appendChild(task)
 
-            if(estado) {
-                
-            }
+            task.classList.toggle('concluido', estado)
+            concluir.classList.toggle('concluido', estado)
+            excluir.classList.toggle('ativo', estado)
         }
 
         // Botões Task

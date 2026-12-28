@@ -1,0 +1,184 @@
+@charset "UTF-8";
+
+:root {
+    --fundo: #0A0D12;
+    --card: #12171E;
+    --item: #1B222A;
+
+    --verde: #24BF49;
+    --fundo-verde: #143528;
+
+    --vermelho: #C04E4D;
+    --fundo-vermelho: #3B2428;
+}
+
+* {
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+}
+
+body {
+    font: normal 1em arial;
+    color: white;
+    padding-top: 40px;
+
+    height: 100vh;
+    background-color: var(--fundo);
+}
+
+header {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+
+    gap: 10px;
+}
+
+.titulo span {
+    color: var(--verde);
+}
+
+header p {
+    color: lightgrey;
+}
+
+main {
+    display: grid;
+    justify-items: center;
+    justify-self: center;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 100px 250px 1fr;
+    grid-template-areas: 
+    "receitas despesas saldo"
+    "adicionar adicionar filtrar"
+    "transacoes transacoes transacoes";
+    gap: 10px;
+
+    padding: 20px;
+}
+
+.item {
+    width: max-content;
+    padding: 30px;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+
+    background-color: var(--card);
+    border: solid 2px var(--item);
+    border-radius: 10px;
+    
+}
+
+.item .icon {
+    padding: 10px;
+    font-size: 1.5em;
+    border-radius: 50%;
+}
+
+.receitas {
+    grid-area: receitas;
+}
+
+.receitas .icon {
+    background-color: var(--fundo-verde);
+    color: var(--verde);
+}
+
+.despesas {
+    grid-area: despesas;
+}
+
+.despesas .icon {
+    background-color: var(--fundo-vermelho);
+    color: var(--vermelho);
+}
+
+.saldo {
+    grid-area: saldo;
+}
+
+.saldo .icon, .saldo h3 {
+    color: var(--verde);
+}
+
+.adicionar {
+    grid-area: adicionar;
+
+    background-color: var(--card);
+    border: solid var(--item) 2px;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+form {
+    padding-top: 20px;
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(3, auto);
+
+    grid-template-areas: 
+    "descricao descricao"
+    "valor data"
+    "adicionar adicionar";
+
+    gap: 5px;
+}
+
+.input {
+    background-color: var(--item);
+    color: lightgrey;
+    border: solid grey 2px;
+    border-radius: 10px;    
+
+    text-align: center;
+    padding: 10px 15px;
+}
+
+.descricao {
+    grid-area: descricao;
+}
+
+.valor {
+    grid-area: valor;
+}
+
+.data {
+    grid-area: data;
+}
+
+.enviar {
+    grid-area: adicionar;
+
+    background-color: var(--verde);
+    font-size: 1em;
+    color: white;
+    border: none;
+    border-radius: 10px;
+
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+.enviar:hover {
+    filter: brightness(.9);
+}
+
+.filtrar {
+    grid-area: filtrar;
+}
+
+.transacoes {
+    grid-area: transacoes;
+}
+
+
+
+

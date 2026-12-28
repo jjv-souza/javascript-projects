@@ -1,0 +1,19 @@
+@chatset "UTF-8";
+
+@media (max-width: 750px){
+    main {
+        grid-template-rows: repeat(3, 100px);
+        grid-template-columns: none;
+        grid-template-areas: 
+        "receitas"
+        "despesas"
+        "saldo"
+        "adicionar"
+        "filtrar"
+        "transacoes";
+    }
+
+    .item {
+        width: 100%;
+    }
+}
