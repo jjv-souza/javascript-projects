@@ -20,36 +20,36 @@
       <p>Controle suas receitas de forma simples.</p>
     </header>
     <main>
-        <article class="item receitas">
-            <h2 class="icon"><i class="fa-solid fa-chevron-up"></i></h2>
-            <div>
-                <p>Receitas</p>
-                <h3>R$ 3.000,00</h3>
-            </div>
-        </article>
-
-        <article class="item despesas">
-            <h2 class="icon"><i class="fa-solid fa-chevron-down"></i></h2>
-            <div>
-                <p>Despesas</p>
-                <h3>R$ 1.250,00</h3>
-            </div>
-        </article>
-
-        <article class="item saldo">
-            <h2 class="icon"><i class="fa-solid fa-piggy-bank"></i></h2>
-            <div>
-                <p>Saldo</p>
-                <h3>R$ 1.750,00</h3>
-            </div>
-        </article>
+        <section class="dash">
+          <article class="item receitas">
+              <h2 class="icon"><i class="fa-solid fa-chevron-up"></i></h2>
+              <div>
+                  <p>Receitas</p>
+                  <h3>R$ 3.000,00</h3>
+              </div>
+          </article>
+          <article class="item despesas">
+              <h2 class="icon"><i class="fa-solid fa-chevron-down"></i></h2>
+              <div>
+                  <p>Despesas</p>
+                  <h3>R$ 1.250,00</h3>
+              </div>
+          </article>
+          <article class="item saldo">
+              <h2 class="icon"><i class="fa-solid fa-piggy-bank"></i></h2>
+              <div>
+                  <p>Saldo</p>
+                  <h3>R$ 1.750,00</h3>
+              </div>
+          </article>
+        </section>
 
         <section class="adicionar">
-            <h2>Adicionar transação</h2>
+            <h2 class="titulo">Adicionar transação</h2>
             <form>
                 <input class="input descricao" type="text" placeholder="Descrição">
                 <input class="input valor" type="number" placeholder="R$ 0,00">
-                <input class=" input data" type="text" placeholder="🗓 Data">
+                <input class=" input data" type="text" placeholder="Data">
                 <button type="submit" class="enviar">
                     <i class="fa-solid fa-plus"></i>
                     Adicionar</button>
@@ -57,11 +57,23 @@
         </section>
 
         <section class="filtrar">
-
+            <h2 class="titulo">Filtrar transações</h2>
+            <div class="botoes">
+              <button id="fTodos">Todas</button>
+              <button id="fReceitas">Receitas</button>
+              <button id="fDespesas">Despesas</button>
+            </div>
         </section>
 
         <section class="transacoes">
+          <div class="cabeca">
+            <h2 class="titulo">Transações</h2>
+            <p>X registros</p>
+          </div>
+          <p>_______________________________</p>
+          <div class="lista">
 
+          </div>
         </section>
     </main>
   </body>

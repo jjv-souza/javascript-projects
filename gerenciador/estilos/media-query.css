@@ -1,19 +1,36 @@
-@chatset "UTF-8";
+@charset "UTF-8";
 
-@media (max-width: 750px){
-    main {
-        grid-template-rows: repeat(3, 100px);
-        grid-template-columns: none;
-        grid-template-areas: 
-        "receitas"
-        "despesas"
-        "saldo"
-        "adicionar"
-        "filtrar"
-        "transacoes";
-    }
+@media (max-width: 750px) {
+  main {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(2, 100px), repeat(2, 200px), auto;
 
-    .item {
-        width: 100%;
-    }
+    grid-template-areas: 
+        'dash'
+        'dash'
+        'adicionar'
+        'filtrar'
+        'transacoes'
+    ;
+
+    padding: 10px;
+  }
+
+  .dash {
+    flex-wrap: wrap;
+    align-self: start;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  form {
+    grid-template-columns: 1fr;
+    grid-template-areas: 
+    'descricao'
+    'data'
+    'valor'
+    'adicionar'
+    ;
+    gap: 8px;
+  }
 }

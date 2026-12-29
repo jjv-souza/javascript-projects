@@ -1,184 +1,230 @@
 @charset "UTF-8";
 
 :root {
-    --fundo: #0A0D12;
-    --card: #12171E;
-    --item: #1B222A;
+  --fundo: #0a0d12;
+  --card: #12171e;
+  --item: #1b222a;
 
-    --verde: #24BF49;
-    --fundo-verde: #143528;
+  --verde: #24bf49;
+  --fundo-verde: #143528;
 
-    --vermelho: #C04E4D;
-    --fundo-vermelho: #3B2428;
+  --vermelho: #c04e4d;
+  --fundo-vermelho: #3b2428;
 }
 
 * {
-    margin: 0px;
-    padding: 0px;
-    box-sizing: border-box;
+  margin: 0px;
+  padding: 0px;
+  box-sizing: border-box;
 }
 
 body {
-    font: normal 1em arial;
-    color: white;
-    padding-top: 40px;
+  font: normal 1em arial;
+  color: white;
+  padding-top: 40px;
 
-    height: 100vh;
-    background-color: var(--fundo);
+  height: 100vh;
+  background-color: var(--fundo);
 }
 
 header {
-    width: 100%;
+  width: 100%;
 
-    display: flex;
-    flex-direction: column;
-    text-align: center;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
 
-    gap: 10px;
+  gap: 10px;
 }
 
-.titulo span {
-    color: var(--verde);
+h1.titulo span {
+  color: var(--verde);
+}
+
+h2.titulo {
+  font-size: 1.2em;
 }
 
 header p {
-    color: lightgrey;
+  color: lightgrey;
 }
 
 main {
-    display: grid;
-    justify-items: center;
-    justify-self: center;
-    grid-template-columns: 1fr 1fr 1fr;
-    grid-template-rows: 100px 250px 1fr;
-    grid-template-areas: 
-    "receitas despesas saldo"
+  display: grid;
+  justify-self: center;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 100px 250px 1fr;
+  grid-template-areas:
+    "dash dash dash"
     "adicionar adicionar filtrar"
     "transacoes transacoes transacoes";
-    gap: 10px;
+  gap: 20px;
 
-    padding: 20px;
+  padding: 20px 0px;
 }
 
 .item {
-    width: max-content;
-    padding: 30px;
+  width: max-content;
+  height: max-content;
+  padding: 30px;
 
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    gap: 20px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
 
-    background-color: var(--card);
-    border: solid 2px var(--item);
-    border-radius: 10px;
-    
+  background-color: var(--card);
+  border: solid 2px var(--item);
+  border-radius: 10px;
 }
 
 .item .icon {
-    padding: 10px;
-    font-size: 1.5em;
-    border-radius: 50%;
+  padding: 10px;
+  font-size: 1.5em;
+  border-radius: 50%;
 }
 
-.receitas {
-    grid-area: receitas;
+.dash {
+  grid-area: dash;
+
+  display: flex;
+  gap: 20px;
 }
 
 .receitas .icon {
-    background-color: var(--fundo-verde);
-    color: var(--verde);
-}
-
-.despesas {
-    grid-area: despesas;
+  background-color: var(--fundo-verde);
+  color: var(--verde);
 }
 
 .despesas .icon {
-    background-color: var(--fundo-vermelho);
-    color: var(--vermelho);
+  background-color: var(--fundo-vermelho);
+  color: var(--vermelho);
 }
 
-.saldo {
-    grid-area: saldo;
-}
-
-.saldo .icon, .saldo h3 {
-    color: var(--verde);
+.saldo .icon,
+.saldo h3 {
+  color: var(--verde);
 }
 
 .adicionar {
-    grid-area: adicionar;
+  grid-area: adicionar;
 
-    background-color: var(--card);
-    border: solid var(--item) 2px;
-    border-radius: 10px;
-    padding: 20px;
+  background-color: var(--card);
+  border: solid var(--item) 2px;
+  border-radius: 10px;
+  padding: 20px;
 }
 
 form {
-    padding-top: 20px;
+  padding-top: 20px;
 
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    grid-template-rows: repeat(3, auto);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(3, 1fr);
 
-    grid-template-areas: 
+  grid-template-areas:
     "descricao descricao"
     "valor data"
     "adicionar adicionar";
 
-    gap: 5px;
+  gap: 5px;
 }
 
 .input {
-    background-color: var(--item);
-    color: lightgrey;
-    border: solid grey 2px;
-    border-radius: 10px;    
+  background-color: var(--item);
+  border: solid 2px #353535;
+  border-radius: 10px;
 
-    text-align: center;
-    padding: 10px 15px;
+  text-align: center;
+  padding: 10px 15px;
 }
 
 .descricao {
-    grid-area: descricao;
+  grid-area: descricao;
 }
 
 .valor {
-    grid-area: valor;
+  grid-area: valor;
 }
 
 .data {
-    grid-area: data;
+  grid-area: data;
 }
 
 .enviar {
-    grid-area: adicionar;
+  grid-area: adicionar;
 
-    background-color: var(--verde);
-    font-size: 1em;
-    color: white;
-    border: none;
-    border-radius: 10px;
+  background-color: var(--verde);
+  font-size: 1em;
+  color: white;
+  border: none;
+  border-radius: 10px;
 
-    padding: 10px 15px;
-    cursor: pointer;
+  padding: 10px 15px;
+  cursor: pointer;
 }
 
 .enviar:hover {
-    filter: brightness(.9);
+  filter: brightness(0.9);
 }
 
 .filtrar {
-    grid-area: filtrar;
+  grid-area: filtrar;
+
+  background-color: var(--card);
+  border: solid 2px var(--item);
+  border-radius: 10px;
+  padding: 30px;
+}
+
+.botoes {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  padding-top: 20px;
+}
+
+.botoes button {
+  font-size: 1.2em;
+  padding: 10px 20px;
+  border: solid 2px var(--item);
+  border-radius: 20px;
+
+  background-color: var(--item);
+  color: white;
+  
+  cursor: pointer;
+  transition: background .3s ease;
+}
+
+.botoes button:hover {
+    background-color: var(--fundo-verde);
+    color: var(--verde);
+    border: solid 2px var(--verde);
 }
 
 .transacoes {
-    grid-area: transacoes;
+  grid-area: transacoes;
+  
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+
+  background-color: var(--card);
+  border: solid 2px var(--item);
+  border-radius: 10px;
+  padding: 20px;
 }
 
+.transacoes p {
+    color: gray;
+}
 
-
-
+.cabeca {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+}
