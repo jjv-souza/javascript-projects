@@ -133,6 +133,7 @@ form {
 
 .input {
   background-color: var(--item);
+  color: gray;
   border: solid 2px #353535;
   border-radius: 10px;
 
@@ -213,6 +214,7 @@ form {
   align-items: center;
   gap: 10px;
 
+  width: 100%;
   background-color: var(--card);
   border: solid 2px var(--item);
   border-radius: 10px;
@@ -227,4 +229,10 @@ form {
     width: 100%;
     display: flex;
     justify-content: space-between;
+}
+
+hr {
+  width: 50%;
+  margin-top: 10px;
+  color: grey;
 }

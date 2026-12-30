@@ -3,7 +3,7 @@
 @media (max-width: 750px) {
   main {
     grid-template-columns: 1fr;
-    grid-template-rows: repeat(2, 100px), repeat(2, 200px), auto;
+    grid-template-rows: repeat(2, 100px) repeat(2, 200px) auto;
 
     grid-template-areas: 
         'dash'
